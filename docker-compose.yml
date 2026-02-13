@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lists-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: lists_app
+      POSTGRES_PASSWORD: Password1
+      POSTGRES_DB: lists_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

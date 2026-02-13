@@ -1,0 +1,1 @@
+export const LISTS_REPOSITORY = 'LIST_REPOSITORY';
