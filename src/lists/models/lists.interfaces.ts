@@ -10,5 +10,6 @@ export interface ListItem {
   id: UUID;
   title: string;
   isCompleted: boolean;
+  isUrgent?: boolean;
   store?: string;
 }

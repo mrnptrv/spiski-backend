@@ -9,11 +9,13 @@ export class MemoryListsRepository implements ListsRepository {
     {
       id: randomUUID(),
       title: 'Пиво',
+      store: 'К&Б',
       isCompleted: false,
     },
     {
       id: randomUUID(),
       title: 'Тунец бонито',
+      store: 'Ашан',
       isCompleted: true,
     },
     {
@@ -27,12 +29,15 @@ export class MemoryListsRepository implements ListsRepository {
     return this.items ?? [];
   }
 
-  public async addItem(title: string): Promise<ListItem> {
+  public async addItem(title: string, isUrgent: boolean, store?: string): Promise<ListItem> {
     const newItem: ListItem = {
       id: randomUUID(),
       title,
+      isUrgent,
       isCompleted: false,
     };
+
+    if (store) newItem.store = store;
 
     this.items.push(newItem);
 

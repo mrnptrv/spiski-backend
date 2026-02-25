@@ -21,7 +21,7 @@ export class PostgresListsRepository implements ListsRepository {
     return result.rows;
   }
 
-  async addItem(title: string): Promise<ListItem> {
+  async addItem(title: string, isUrgent: boolean, store?: string): Promise<ListItem> {
     const result = await this.pool.query(
       `
       INSERT INTO list_items (list_id, title)
